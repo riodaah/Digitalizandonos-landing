@@ -1,4 +1,4 @@
-import { FaUsers, FaCheck, FaBrain, FaCogs, FaCloud, FaComments, FaChartBar, FaCode, FaEnvelope, FaDatabase } from 'react-icons/fa'
+import { FaCheck, FaBrain, FaCogs, FaCloud, FaComments, FaChartBar, FaCode, FaEnvelope, FaDatabase } from 'react-icons/fa'
 import {
   SiAnthropic, SiOpenai, SiGooglegemini, SiN8N, SiMake, SiPython, SiAmazonwebservices,
   SiGooglecloud, SiVercel, SiRailway, SiWhatsapp, SiInstagram, SiGooglecalendar,
@@ -95,8 +95,8 @@ const SectionStack = () => (
         <article id="pipedrive" className="link-target relative overflow-hidden bg-white border border-line rounded-[26px] shadow-card p-8 md:p-10 grid md:grid-cols-[1fr_1.2fr] gap-8 md:gap-12 items-center">
           <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'linear-gradient(90deg,#3550e0,#c6f432)' }} />
           <div>
-            <span className="w-14 h-14 rounded-[16px] text-white text-[24px] flex items-center justify-center"
-                  style={{ background: '#0b0f1a', color: '#c6f432' }}><FaUsers /></span>
+            <img src="/Images/clientes/pipedrive-partner.webp" alt="Darmi es Pipedrive Partner"
+                 loading="lazy" className="h-14 md:h-16 w-auto" />
             <span className="block mt-5 text-[12.5px] font-semibold tracking-[0.12em] uppercase text-primary">CRM de cabecera</span>
             <h3 className="text-[28px] md:text-[34px] font-extrabold mt-1">Pipedrive CRM</h3>
             <p className="text-[16px] text-ink-soft mt-3">
