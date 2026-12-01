@@ -7,6 +7,7 @@ import LeadForm from '../components/LeadForm'
 import Footer from '../components/Footer'
 import config from '../config.json'
 import { openWhatsApp } from '../lib/whatsapp'
+import DarmiLogo from '../components/DarmiLogo'
 
 const USES = [
   { icon: <FaRobot />, title: 'Agentes de IA', text: 'Atienden consultas, cotizan y agendan por WhatsApp, web o correo, las 24 horas, con la información de tu empresa.' },
@@ -56,7 +57,7 @@ const IAParaEmpresas = () => {
       <header className="absolute top-0 left-0 right-0 z-20">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5" aria-label="Darmi, ir al inicio">
-            <img src="/Images/Logo oficial hd.png" alt="" className="h-9 w-auto" />
+            <DarmiLogo className="h-9 w-auto text-white" />
             <span className="font-display font-extrabold text-[21px] text-white">Darmi</span>
           </Link>
           <a href="#diagnostico" onClick={scrollToForm} className="btn-primary !py-2.5 !px-5 text-[14px]">

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowLeft } from 'react-icons/fa'
+import DarmiLogo from '../components/DarmiLogo'
 
 const LAST_UPDATED = '14 de octubre de 2025'
 
@@ -27,7 +28,7 @@ const TerminosCondiciones = () => {
           </Link>
           <span className="text-white/20">|</span>
           <Link to="/" className="flex items-center gap-2">
-            <img src="/Images/Logo oficial hd.png" alt="Darmi" className="h-8 w-auto" />
+            <DarmiLogo className="h-8 w-auto text-white" />
             <span className="font-display font-extrabold text-[20px] text-white">Darmi</span>
           </Link>
         </div>

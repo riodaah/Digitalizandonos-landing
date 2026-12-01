@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowLeft } from 'react-icons/fa'
+import DarmiLogo from '../components/DarmiLogo'
 
 // Página pública que Meta exige como "URL de instrucciones para la eliminación de datos"
 // de la App DARMI Agent Core (Configuración de la app → Básica).
@@ -28,7 +29,7 @@ const EliminacionDatos = () => {
           </Link>
           <span className="text-white/20">|</span>
           <Link to="/" className="flex items-center gap-2">
-            <img src="/Images/Logo oficial hd.png" alt="Darmi" className="h-8 w-auto" />
+            <DarmiLogo className="h-8 w-auto text-white" />
             <span className="font-display font-extrabold text-[20px] text-white">Darmi</span>
           </Link>
         </div>

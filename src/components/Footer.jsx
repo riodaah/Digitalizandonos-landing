@@ -2,6 +2,7 @@ import { FaWhatsapp, FaEnvelope } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import config from '../config.json'
 import { trackWhatsApp } from '../lib/whatsapp'
+import DarmiLogo from './DarmiLogo'
 
 const Footer = () => (
   <footer className="bg-[#0b0f1a] text-slate-300">
@@ -9,7 +10,7 @@ const Footer = () => (
       <div className="grid md:grid-cols-3 gap-10 mb-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
-            <img src="/Images/Logo oficial hd.png" alt="" className="h-10 w-auto" />
+            <DarmiLogo className="h-10 w-auto text-white" />
             <span className="font-display font-extrabold text-[22px] text-white">Darmi</span>
           </div>
           <p className="text-slate-400 text-sm max-w-[260px]">

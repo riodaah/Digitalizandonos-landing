@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import config from '../config.json'
 import { openWhatsApp } from '../lib/whatsapp'
+import DarmiLogo from './DarmiLogo'
 
 const menuItems = [
   { name: 'IA para empresas', href: '/ia-para-empresas' },
@@ -41,7 +42,7 @@ const Navbar = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${dark ? 'bg-transparent py-4' : 'glass-nav py-2.5'}`}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <a href="#home" aria-label="Darmi, ir al inicio" className="flex items-center gap-2.5">
-          <img src="/Images/Logo oficial hd.png" alt="" className="h-9 w-auto" />
+          <DarmiLogo className={`h-9 w-auto transition-colors ${dark ? 'text-white' : 'text-ink'}`} />
           <span className={`font-display font-extrabold text-[22px] tracking-tight transition-colors ${dark ? 'text-white' : 'text-ink'}`}>Darmi</span>
         </a>
 

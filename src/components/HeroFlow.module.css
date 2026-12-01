@@ -66,14 +66,9 @@
   overflow: visible;
 }
 
-/* ---- El logo ---- */
-.trace { filter: drop-shadow(0 0 30px rgba(53,80,224, 0.45)); }
-.solid { opacity: var(--o, 0); filter: drop-shadow(0 0 18px rgba(198,244,50, 0.6)); }
-.dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(calc(0.3 + 0.7 * var(--o, 0)));
-}
+/* ---- La D ---- */
+.trace { opacity: var(--o, 1); }
+.solid { opacity: var(--o, 0); filter: drop-shadow(0 0 40px rgba(53,80,224, 0.45)); }
 .origin { opacity: var(--o, 0); }
 
 /* ---- Flujo ---- */

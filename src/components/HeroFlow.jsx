@@ -4,18 +4,15 @@ import config from '../config.json'
 import { openWhatsApp } from '../lib/whatsapp'
 import styles from './HeroFlow.module.css'
 
-// Logo de Darmi ("d" con anillo, asta y dos puntos lima), en unidades propias.
-// Caja aprox.: x 212..466, y 175..507 → centro (339, 341), alto 332.
-const LOGO_RING = 'M317 310A92 92 0 1 0 317 494A92 92 0 1 0 317 310'
-const LOGO_STEM = 'M429 494L429 212'
-const LOGO_STROKE = 26
-const LOGO_DOTS = [
-  { cx: 429, cy: 212, r: 37 },
-  { cx: 317, cy: 402, r: 23 },
-]
-const D_CX = 339
-const D_CY = 341
-const D_WIDTH = 332
+// Contornos de la "D" de Schibsted Grotesk (peso 800) en unidades de la fuente.
+// Caja aprox.: x 65..721, y -703..0 → centro (393, -351).
+const D_OUTER =
+  'M64.94 0L64.94 -703.12L355.96 -703.12Q483.4 -703.12 563.96 -662.11Q644.53 -621.09 682.86 -542.72Q721.19 -464.36 721.19 -352.54Q721.19 -237.79 681.4 -159.18Q641.6 -80.57 560.3 -40.28Q479 0 354.49 0Z'
+const D_COUNTER =
+  'M241.21 -149.9L335.45 -149.9Q537.11 -149.9 537.11 -351.56Q537.11 -416.5 515.14 -461.43Q493.16 -506.35 448.97 -529.79Q404.79 -553.22 336.91 -553.22L241.21 -553.22Z'
+const D_CX = 393
+const D_CY = -351
+const D_WIDTH = 720
 
 // Nodo 0 = la D (lleva a Nosotros). Cada paso es un enlace a su sección.
 const ORIGIN = { href: '#nosotros', label: 'Conoce a Darmi' }
@@ -30,7 +27,7 @@ const STEPS = [
 const LAYOUTS = {
   wide: {
     w: 1600, h: 460, r: 48, font: 23,
-    d: { x: 800, y: 240, s: 0.85 },
+    d: { x: 800, y: 240, s: 0.4 },
     nodes: [
       { x: 120, y: 225 }, { x: 400, y: 120 }, { x: 670, y: 340 },
       { x: 940, y: 120 }, { x: 1210, y: 340 }, { x: 1470, y: 225 },
@@ -38,7 +35,7 @@ const LAYOUTS = {
   },
   tall: {
     w: 900, h: 1360, r: 64, font: 34,
-    d: { x: 450, y: 400, s: 1.05 },
+    d: { x: 450, y: 400, s: 0.5 },
     nodes: [
       { x: 450, y: 90 }, { x: 190, y: 310 }, { x: 710, y: 530 },
       { x: 190, y: 750 }, { x: 710, y: 970 }, { x: 450, y: 1170 },
@@ -118,7 +115,7 @@ const HeroFlow = () => {
     if (litRef.current) litRef.current.style.strokeDasharray = `${total} ${total}`
     if (trailRef.current) trailRef.current.style.strokeDasharray = `${trailLen} ${total + trailLen}`
 
-    const dEnd = { x: node0.x, y: node0.y, s: (L.r * 1.38) / D_WIDTH }
+    const dEnd = { x: node0.x, y: node0.y, s: (L.r * 1.05) / D_WIDTH }
     const setVar = (el, name, value) => { if (el) el.style.setProperty(name, value) }
 
     const placeComet = (pos, opacity) => {
@@ -153,6 +150,7 @@ const HeroFlow = () => {
         const tInner = clamp01((tTrace - 0.45) / 0.55)
         traceCounterRef.current.style.strokeDashoffset = `${lenCounter * (1 - tInner)}`
       }
+      setVar(traceRef.current, '--o', `${1 - tFill}`)
       setVar(solidRef.current, '--o', `${tFill}`)
 
       if (dGroupRef.current) {
@@ -303,6 +301,10 @@ const HeroFlow = () => {
             <filter id="flowBlur" x="-50%" y="-50%" width="200%" height="200%">
               <feGaussianBlur stdDeviation="6" />
             </filter>
+            <mask id="flowMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000">
+              <rect x="-2000" y="-2000" width="4000" height="4000" fill="#fff" />
+              <path d={D_COUNTER} fill="#000" />
+            </mask>
           </defs>
 
           {segs.map((d, i) => (
@@ -345,21 +347,18 @@ const HeroFlow = () => {
             )
           })}
 
-          {/* El logo: se dibuja al centro y se convierte en el primer paso */}
+          {/* La D: se dibuja al centro y se convierte en el primer paso */}
           <a href={ORIGIN.href} className={styles.nodeLink} aria-label="Darmi: ir a Nosotros">
             <circle ref={originRef} className={styles.origin} cx={node0.x} cy={node0.y} r={L.r}
-                    fill="#1d261c" stroke="url(#flowFill)" strokeWidth="3" />
+                    fill="rgba(198,244,50,0.10)" stroke="url(#flowFill)" strokeWidth="3" />
             <g ref={dGroupRef}
                transform={`translate(${L.d.x} ${L.d.y}) scale(${L.d.s}) translate(${-D_CX} ${-D_CY})`}>
-              <g ref={traceRef} className={styles.trace} fill="none" stroke="#f5f7fb"
-                 strokeWidth={LOGO_STROKE} strokeLinecap="round">
-                <path ref={traceOuterRef} d={LOGO_RING} />
-                <path ref={traceCounterRef} d={LOGO_STEM} />
+              <g ref={traceRef} className={styles.trace}>
+                <path ref={traceOuterRef} d={D_OUTER} fill="none" stroke="url(#flowFill)" strokeWidth="7" />
+                <path ref={traceCounterRef} d={D_COUNTER} fill="none" stroke="url(#flowFill)" strokeWidth="7" />
               </g>
               <g ref={solidRef} className={styles.solid}>
-                {LOGO_DOTS.map((dot) => (
-                  <circle key={dot.cx} className={styles.dot} {...dot} fill="url(#flowFill)" />
-                ))}
+                <path d={D_OUTER} fill="url(#flowFill)" mask="url(#flowMask)" />
               </g>
             </g>
           </a>

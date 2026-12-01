@@ -1,30 +1,26 @@
 import ScrollReveal from './ScrollReveal'
 
-// Logos en public/Images/clientes. `dark` = el logo viene sobre fondo oscuro.
+// Logos en public/Images/clientes. `dark` = el logo viene sobre fondo oscuro;
+// `square` = logo casi cuadrado, se muestra más alto para que se lea igual que los anchos.
 const CLIENTS = [
   { name: 'Buses Hualpén', logo: '/Images/clientes/hualpen.webp' },
+  { name: 'CFS · Exportación de fruta', logo: '/Images/clientes/cfs.webp', square: true },
   { name: 'Farpal Ltda. · Servicios generales', logo: '/Images/clientes/farpal.webp' },
+  { name: 'SFB', logo: '/Images/clientes/sfb.webp', square: true },
   { name: 'Grupo Casas', logo: '/Images/clientes/grupo-casas.webp', dark: '#0b1a33' },
-  { name: 'CFSCL · Exportación de fruta', wordmark: 'CFSCL', sub: 'Exportación de fruta' },
+  { name: 'A&M Remodelaciones', logo: '/Images/clientes/am-remodelaciones.webp' },
 ]
 
 // Se repite la lista para que la cinta cubra pantallas anchas y el bucle no tenga saltos.
-const REPEAT = 3
+const REPEAT = 2
 
 const LogoTile = ({ client }) => (
   <div
     className="logo-tile shrink-0 mx-3 w-[220px] md:w-[250px] h-[104px] md:h-[116px] rounded-[20px] border border-line shadow-soft flex items-center justify-center px-7"
     style={{ background: client.dark || '#ffffff' }}
   >
-    {client.logo ? (
-      <img src={client.logo} alt={client.name} loading="lazy" draggable="false"
-           className="max-h-[56px] md:max-h-[62px] max-w-full w-auto object-contain select-none" />
-    ) : (
-      <div className="text-center" aria-label={client.name}>
-        <p className="font-display text-[30px] font-extrabold leading-none text-ink tracking-tight">{client.wordmark}</p>
-        <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft">{client.sub}</p>
-      </div>
-    )}
+    <img src={client.logo} alt={client.name} loading="lazy" draggable="false"
+         className={`${client.square ? 'max-h-[78px] md:max-h-[86px]' : 'max-h-[56px] md:max-h-[62px]'} max-w-full w-auto object-contain select-none`} />
   </div>
 )
 
