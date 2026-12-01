@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowLeft } from 'react-icons/fa'
 
-const LAST_UPDATED = '14 de octubre de 2025'
+const LAST_UPDATED = '1 de diciembre de 2026'
 
 const Section = ({ title, children }) => (
   <div className="mb-10">
@@ -90,7 +90,39 @@ const PoliticasPrivacidad = () => {
           </p>
         </Section>
 
-        <Section title="5. Almacenamiento, seguridad y cifrado">
+        <Section title="5. Uso de datos de Meta (Instagram, Facebook y WhatsApp)">
+          <p>
+            <strong className="text-white">DARMI Agent Core</strong> (DAC) es la plataforma de Darmi que permite a empresas clientes conectar su cuenta profesional de Instagram (y su número de WhatsApp Business) a un agente de inteligencia artificial que responde los mensajes directos que reciben. La conexión se realiza exclusivamente mediante el inicio de sesión de Meta, con la autorización explícita del administrador de la cuenta, y con los permisos mínimos necesarios.
+          </p>
+          <p>Cuando una empresa conecta su cuenta, DAC puede acceder a los siguientes datos a través de las APIs de Meta:</p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li><strong className="text-white">Datos de la cuenta conectada:</strong> identificador, nombre de usuario, nombre y foto de perfil de la cuenta profesional de Instagram y de la página de Facebook vinculada.</li>
+            <li><strong className="text-white">Mensajes directos:</strong> el contenido de los mensajes que las personas envían a la cuenta de la empresa (texto y referencia a adjuntos), su fecha, y el identificador, nombre y nombre de usuario públicos de quien escribe.</li>
+            <li><strong className="text-white">Token de acceso:</strong> la credencial que Meta entrega al autorizar la conexión, que se almacena cifrada.</li>
+          </ul>
+          <p>Estos datos se usan <strong className="text-white">únicamente</strong> para:</p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>Mostrar las conversaciones a la empresa dueña de la cuenta en su panel de DAC.</li>
+            <li>Generar y enviar respuestas automáticas del agente de IA en nombre de esa empresa.</li>
+            <li>Permitir que una persona del equipo de la empresa tome el control de la conversación y responda directamente (agente humano).</li>
+          </ul>
+          <p>Los datos obtenidos de Meta:</p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li><strong className="text-white">No se venden</strong>, no se usan para publicidad ni para elaborar perfiles, y no se comparten con terceros salvo los proveedores que operan el servicio.</li>
+            <li>Se envían a OpenAI solo para generar la respuesta del agente; <strong className="text-white">no se usan para entrenar modelos de inteligencia artificial</strong>.</li>
+            <li>Cada empresa ve únicamente las conversaciones de sus propias cuentas.</li>
+            <li>Se conservan mientras la empresa mantenga su cuenta conectada y su contrato vigente, y se eliminan cuando la empresa o la persona lo solicita.</li>
+          </ul>
+          <p>
+            Puedes revocar el acceso de DAC en cualquier momento desde Instagram (Configuración → Apps y sitios web) o desde Facebook (Configuración → Integraciones comerciales). Para pedir la eliminación de tus datos, sigue las{' '}
+            <Link to="/eliminacion-de-datos" className="text-primary hover:underline">instrucciones de eliminación de datos</Link>.
+          </p>
+          <p>
+            Este tratamiento cumple con las <a href="https://developers.facebook.com/terms/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Condiciones de la Plataforma de Meta</a> y sus políticas para desarrolladores.
+          </p>
+        </Section>
+
+        <Section title="6. Almacenamiento, seguridad y cifrado">
           <p>
             Darmi implementa medidas técnicas y organizativas adecuadas para garantizar la seguridad de los datos personales. En particular:
           </p>
@@ -106,7 +138,7 @@ const PoliticasPrivacidad = () => {
           </p>
         </Section>
 
-        <Section title="6. Transferencia de datos a terceros">
+        <Section title="7. Transferencia de datos a terceros">
           <p>Darmi no vende ni cede datos personales a terceros. Podemos compartir datos en los siguientes casos limitados:</p>
           <ul className="list-disc pl-6 space-y-2">
             <li><strong className="text-white">Proveedores de servicios:</strong> empresas que nos ayudan a operar nuestra plataforma (hosting, correo electrónico, analítica web, CRM) bajo contratos que les exigen cumplir estándares de privacidad equivalentes a los nuestros.</li>
@@ -114,11 +146,11 @@ const PoliticasPrivacidad = () => {
             <li><strong className="text-white">Consentimiento del titular:</strong> cuando el propio cliente autorice expresamente la transferencia.</li>
           </ul>
           <p>
-            Los subprocesadores principales de Darmi incluyen: Google Cloud, Amazon Web Services, Microsoft Azure, Anthropic, OpenAI, Vercel y Pipedrive, todos bajo contratos de protección de datos (DPA) vigentes.
+            Los subprocesadores principales de Darmi incluyen: Google Cloud, Amazon Web Services, Microsoft Azure, Meta Platforms, Neon, Anthropic, OpenAI, Vercel y Pipedrive, todos bajo contratos de protección de datos (DPA) vigentes.
           </p>
         </Section>
 
-        <Section title="7. Conservación de datos">
+        <Section title="8. Conservación de datos">
           <p>
             Los datos personales se conservan durante el tiempo necesario para cumplir la finalidad para la cual fueron recopilados, y en todo caso por el período que establezcan las obligaciones legales aplicables:
           </p>
@@ -130,7 +162,7 @@ const PoliticasPrivacidad = () => {
           <p>Transcurridos estos plazos, los datos se eliminan o anonomizan de forma irreversible.</p>
         </Section>
 
-        <Section title="8. Derechos de los titulares de datos">
+        <Section title="9. Derechos de los titulares de datos">
           <p>
             En conformidad con la Ley N° 19.628 y la Ley N° 21.719, tienes derecho a:
           </p>
@@ -147,9 +179,13 @@ const PoliticasPrivacidad = () => {
             <a href="mailto:contacto@darmi.cl" className="text-primary hover:underline">contacto@darmi.cl</a>{' '}
             con el asunto "Derechos ARCO" e indicando tu nombre y solicitud. Responderemos en un plazo máximo de 30 días hábiles.
           </p>
+          <p>
+            Si tus datos llegaron a Darmi a través de Instagram, Facebook o WhatsApp, revisa también las{' '}
+            <Link to="/eliminacion-de-datos" className="text-primary hover:underline">instrucciones de eliminación de datos</Link>.
+          </p>
         </Section>
 
-        <Section title="9. Cookies">
+        <Section title="10. Cookies">
           <p>
             Nuestro sitio web utiliza cookies y tecnologías similares. Puedes consultar nuestra{' '}
             <Link to="/politicas-de-privacidad#cookies" className="text-primary hover:underline">Política de Cookies</Link>{' '}
@@ -164,13 +200,13 @@ const PoliticasPrivacidad = () => {
           <p>Puedes gestionar o eliminar las cookies desde la configuración de tu navegador.</p>
         </Section>
 
-        <Section title="10. Cambios a esta política">
+        <Section title="11. Cambios a esta política">
           <p>
             Darmi puede actualizar esta Política de Privacidad en cualquier momento. Los cambios sustanciales serán notificados mediante aviso en el sitio web o, cuando corresponda, por correo electrónico. La versión vigente es la publicada en esta página, con la fecha de última actualización indicada en el encabezado.
           </p>
         </Section>
 
-        <Section title="11. Contacto y reclamaciones">
+        <Section title="12. Contacto y reclamaciones">
           <p>
             Para cualquier consulta, solicitud o reclamación relacionada con el tratamiento de tus datos personales, contáctanos en:
           </p>

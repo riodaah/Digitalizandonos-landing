@@ -28,6 +28,7 @@ const Footer = () => (
             <a href="/#nosotros" className="block text-slate-400 hover:text-white transition-colors">Nosotros</a>
             <Link to="/politicas-de-privacidad" className="block text-slate-400 hover:text-white transition-colors">Política de privacidad</Link>
             <Link to="/terminos-y-condiciones" className="block text-slate-400 hover:text-white transition-colors">Términos y condiciones</Link>
+            <Link to="/eliminacion-de-datos" className="block text-slate-400 hover:text-white transition-colors">Eliminación de datos</Link>
           </div>
         </div>
 

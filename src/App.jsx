@@ -14,6 +14,7 @@ import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
 import PoliticasPrivacidad from './pages/PoliticasPrivacidad'
 import TerminosCondiciones from './pages/TerminosCondiciones'
+import EliminacionDatos from './pages/EliminacionDatos'
 import IAParaEmpresas from './pages/IAParaEmpresas'
 import { captureAttribution } from './lib/lead'
 
@@ -46,6 +47,7 @@ function App() {
         <Route path="/ia-para-empresas" element={<IAParaEmpresas />} />
         <Route path="/politicas-de-privacidad" element={<PoliticasPrivacidad />} />
         <Route path="/terminos-y-condiciones" element={<TerminosCondiciones />} />
+        <Route path="/eliminacion-de-datos" element={<EliminacionDatos />} />
       </Routes>
       <CookieBanner />
     </>
