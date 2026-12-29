@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { FaBars, FaTimes } from 'react-icons/fa'
+import { useState, useEffect, useRef } from 'react'
+import { FaBars, FaTimes, FaChevronDown, FaRobot, FaGlobe } from 'react-icons/fa'
 import config from '../config.json'
 import { openWhatsApp } from '../lib/whatsapp'
 import DarmiLogo from './DarmiLogo'
@@ -15,10 +15,31 @@ const menuItems = [
   { name: 'Contacto', href: '#contacto' },
 ]
 
+// Accesos a los productos de Darmi
+const loginItems = [
+  { name: 'DAC', desc: 'DARMI Agent Core: tus agentes de IA', href: 'https://dac.darmi.cl', icon: <FaRobot /> },
+  { name: 'Weveria', desc: 'Crea tu sitio web con IA', href: 'https://weveria.com/login', icon: <FaGlobe /> },
+]
+
 const Navbar = () => {
   // Sobre el hero oscuro el header es transparente con texto claro; al bajar pasa a blanco.
   const [onHero, setOnHero] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const loginRef = useRef(null)
+
+  // Cierra el menú de ingreso al hacer clic fuera o con Escape
+  useEffect(() => {
+    if (!loginOpen) return
+    const onDown = (e) => { if (loginRef.current && !loginRef.current.contains(e.target)) setLoginOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setLoginOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [loginOpen])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,13 +67,35 @@ const Navbar = () => {
           <span className={`font-display font-extrabold text-[22px] tracking-tight transition-colors ${dark ? 'text-white' : 'text-ink'}`}>Darmi</span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-7 ml-auto">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7 ml-auto">
           {menuItems.map((item) => (
             <a key={item.name} href={item.href}
                className={`text-[14.5px] font-medium transition-colors ${linkCls}`}>
               {item.name}
             </a>
           ))}
+          <div ref={loginRef} className="relative">
+            <button type="button" onClick={() => setLoginOpen(!loginOpen)}
+                    aria-haspopup="true" aria-expanded={loginOpen}
+                    className={`inline-flex items-center gap-1.5 text-[14.5px] font-semibold transition-colors ${linkCls}`}>
+              Ingresar <FaChevronDown className={`text-[10px] transition-transform ${loginOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {loginOpen && (
+              <div className="absolute right-0 top-full mt-3 w-[290px] rounded-[18px] bg-white border border-line shadow-card p-2">
+                {loginItems.map((item) => (
+                  <a key={item.name} href={item.href} target="_blank" rel="noopener"
+                     onClick={() => setLoginOpen(false)}
+                     className="flex items-start gap-3 rounded-[12px] px-3 py-2.5 hover:bg-bg-soft transition-colors">
+                    <span className="mt-0.5 w-8 h-8 shrink-0 rounded-[10px] bg-[#eef0fd] text-primary text-[14px] flex items-center justify-center">{item.icon}</span>
+                    <span>
+                      <span className="block text-[14.5px] font-semibold text-ink">{item.name}</span>
+                      <span className="block text-[12.5px] text-ink-soft leading-snug">{item.desc}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
           <a href={config.contact.whatsapp_url} onClick={(e) => openWhatsApp(e, 'navbar')} className="btn-primary !py-2.5 !px-5 text-[14px]">
             Conversemos
           </a>
@@ -76,6 +119,18 @@ const Navbar = () => {
             <a key={item.name} href={item.href} onClick={() => setMobileMenuOpen(false)}
                className="text-[15px] font-medium text-ink-soft">{item.name}</a>
           ))}
+          <div className="pt-3 border-t border-line">
+            <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-primary mb-2">Ingresar</span>
+            <div className="grid grid-cols-2 gap-2">
+              {loginItems.map((item) => (
+                <a key={item.name} href={item.href} target="_blank" rel="noopener"
+                   onClick={() => setMobileMenuOpen(false)}
+                   className="flex items-center gap-2 rounded-[12px] border border-line px-3 py-2.5 text-[14.5px] font-semibold text-ink">
+                  <span className="text-primary">{item.icon}</span> {item.name}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </nav>

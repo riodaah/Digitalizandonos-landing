@@ -6,6 +6,7 @@ import StripPartners from './components/StripPartners'
 import SectionClients from './components/SectionClients'
 import SectionServices from './components/SectionServices'
 import SectionPlans from './components/SectionPlans'
+import SectionWeveria from './components/SectionWeveria'
 import SectionStack from './components/SectionStack'
 import SectionProcess from './components/SectionProcess'
 import SectionAbout from './components/SectionAbout'
@@ -28,6 +29,7 @@ function HomePage() {
         <SectionClients />
         <SectionServices />
         <SectionPlans />
+        <SectionWeveria />
         <SectionStack />
         <SectionProcess />
         <SectionAbout />

@@ -7,7 +7,7 @@ import DarmiLogo from './DarmiLogo'
 const Footer = () => (
   <footer className="bg-[#0b0f1a] text-slate-300">
     <div className="container mx-auto px-6 py-14">
-      <div className="grid md:grid-cols-3 gap-10 mb-10">
+      <div className="grid md:grid-cols-4 gap-10 mb-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
             <DarmiLogo className="h-10 w-auto text-white" />
@@ -30,6 +30,14 @@ const Footer = () => (
             <Link to="/politicas-de-privacidad" className="block text-slate-400 hover:text-white transition-colors">Política de privacidad</Link>
             <Link to="/terminos-y-condiciones" className="block text-slate-400 hover:text-white transition-colors">Términos y condiciones</Link>
             <Link to="/eliminacion-de-datos" className="block text-slate-400 hover:text-white transition-colors">Eliminación de datos</Link>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="font-display font-bold text-white mb-4">Productos</h4>
+          <div className="space-y-2.5 text-sm">
+            <a href="https://dac.darmi.cl" target="_blank" rel="noopener" className="block text-slate-400 hover:text-white transition-colors">DAC · DARMI Agent Core</a>
+            <a href="https://weveria.com" target="_blank" rel="noopener" className="block text-slate-400 hover:text-white transition-colors">Weveria · sitios web con IA</a>
           </div>
         </div>
 
